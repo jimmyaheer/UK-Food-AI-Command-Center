@@ -1,0 +1,13 @@
+const $=id=>document.getElementById(id);
+const KEY="ukfood_tasks_v1";
+function getTasks(){try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch{return[]}}
+function saveTasks(tasks){localStorage.setItem(KEY,JSON.stringify(tasks));renderTasks()}
+function renderTasks(){const tasks=getTasks();$("taskCount").textContent=tasks.length;const el=$("tasks");if(!tasks.length){el.className="tasks-empty";el.textContent="No tasks yet. Create your first command above.";return}el.className="";el.innerHTML=tasks.slice().reverse().map(t=>`<div class="task-card"><b>${escapeHtml(t.command)}</b><small>${escapeHtml(t.type)} · ${escapeHtml(t.platform)} · ${new Date(t.created).toLocaleString()}</small></div>`).join("")}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function makePrompt(command,type,platform){return `You are the UK Food Central Manager coordinating six specialist roles: Researcher, Competitor Analyst, Video Planner, Editing Assistant, Approval Manager and Publishing Manager.\n\nTASK: ${command}\nTASK TYPE: ${type}\nPLATFORMS: ${platform}\n\nBrand rules: real cooking only, faceless presentation, natural-looking original footage, English publishing text. Do not copy other creators' videos. Be honest about whether trends or analytics are verified or only suggestions. Provide a structured result with agent-by-agent contributions, a practical production plan, captions where relevant, and a final owner approval checklist. Do not publish, send messages, access accounts, or claim that external actions have happened. Wait for my approval.`}
+$("createTask").addEventListener("click",()=>{const command=$("command").value.trim();if(!command){$("command").focus();alert("Please enter a command first.");return}const type=$("type").value,platform=$("platform").value;const tasks=getTasks();tasks.push({command,type,platform,created:new Date().toISOString()});saveTasks(tasks);$("promptOutput").value=makePrompt(command,type,platform);$("taskDialog").showModal()});
+$("closeDialog").addEventListener("click",()=>$("taskDialog").close());
+$("copyPrompt").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("promptOutput").value);$("copyPrompt").textContent="Copied ✓"}catch{$("promptOutput").select();document.execCommand("copy");$("copyPrompt").textContent="Copied ✓"}});
+$("clearTasks").addEventListener("click",()=>{if(confirm("Clear all saved tasks on this device?")){localStorage.removeItem(KEY);renderTasks()}});
+renderTasks();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});

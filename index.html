@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10151d">
+  <meta name="description" content="UK Food AI Command Center">
+  <title>UK Food Command Center</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brand-icon">🍳</div><div><strong>UK FOOD</strong><small>AI COMMAND CENTER</small></div></div>
+    <div class="local-pill"><span class="dot"></span> LOCAL WORKSPACE</div>
+  </header>
+
+  <main class="wrap">
+    <section class="welcome">
+      <div>
+        <p class="eyebrow">YOUR CREATOR WORKSPACE</p>
+        <h1>Good evening.<br><span>What are we making?</span></h1>
+        <p class="sub">Plan, review and organize your real-cooking content from one place.</p>
+      </div>
+      <div class="hero-mark">UK<br><b>FOOD</b></div>
+    </section>
+
+    <section class="stats">
+      <div class="stat"><span>Agents</span><strong>6</strong><small>Workflow roles</small></div>
+      <div class="stat"><span>Tasks saved</span><strong id="taskCount">0</strong><small>On this device</small></div>
+      <div class="stat"><span>Published</span><strong>0</strong><small>Not connected</small></div>
+    </section>
+
+    <section class="panel command-panel">
+      <div class="section-head"><div><p class="eyebrow">CENTRAL MANAGER</p><h2>Give a command</h2></div><span class="chip">MANUAL APPROVAL</span></div>
+      <label for="command">What should UK Food prepare?</label>
+      <textarea id="command" rows="3" placeholder="Example: Create a 60-second crispy chicken burger video plan for TikTok, Instagram, Facebook and YouTube."></textarea>
+      <div class="field-row">
+        <div class="field"><label for="platform">Platforms</label><select id="platform"><option>All platforms</option><option>TikTok</option><option>Instagram</option><option>Facebook</option><option>YouTube</option></select></div>
+        <div class="field"><label for="type">Task type</label><select id="type"><option>Full content plan</option><option>Recipe research</option><option>Competitor analysis</option><option>Video script and scenes</option><option>Editing instructions</option><option>Captions and hashtags</option><option>Analytics review</option></select></div>
+      </div>
+      <button class="primary" id="createTask">Create task <span>→</span></button>
+      <p class="hint">This starter app saves your task and prepares a prompt for ChatGPT. It does not run AI or publish automatically yet.</p>
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><div><p class="eyebrow">YOUR WORKFLOW</p><h2>Six AI agents</h2></div><span class="muted">V1.0</span></div>
+      <div class="agents">
+        <article class="agent"><div class="agent-icon">🔎</div><div><b>01 · Researcher</b><small>Recipe ideas and trends</small></div><span class="status">Role ready</span></article>
+        <article class="agent"><div class="agent-icon">📊</div><div><b>02 · Competitor analyst</b><small>Public creator analysis</small></div><span class="status">Role ready</span></article>
+        <article class="agent"><div class="agent-icon">🎬</div><div><b>03 · Video planner</b><small>Scripts and shot lists</small></div><span class="status">Role ready</span></article>
+        <article class="agent"><div class="agent-icon">✂️</div><div><b>04 · Editing assistant</b><small>Editing and cover guidance</small></div><span class="status">Role ready</span></article>
+        <article class="agent"><div class="agent-icon">🛡️</div><div><b>05 · Approval manager</b><small>Quality and safety checklist</small></div><span class="status wait">Owner review</span></article>
+        <article class="agent"><div class="agent-icon">📤</div><div><b>06 · Publishing manager</b><small>Captions and scheduling prep</small></div><span class="status wait">Not connected</span></article>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><div><p class="eyebrow">TASK BOARD</p><h2>Recent tasks</h2></div><button class="text-btn" id="clearTasks">Clear all</button></div>
+      <div id="tasks" class="tasks-empty">No tasks yet. Create your first command above.</div>
+    </section>
+
+    <section class="panel safety">
+      <div class="safety-icon">🔐</div><div><b>Your control stays with you</b><p>No account passwords are requested. Nothing is uploaded or sent automatically. Review every result before publishing.</p></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav"><a class="active" href="#top">⌂<small>Home</small></a><a href="#command">✦<small>Command</small></a><a href="#tasks">▤<small>Tasks</small></a></nav>
+
+  <dialog id="taskDialog">
+    <div class="dialog-head"><div><p class="eyebrow">TASK CREATED</p><h2>Your command is ready</h2></div><button class="close" id="closeDialog">×</button></div>
+    <p class="sub">Copy this prompt and paste it into your ChatGPT conversation to run the workflow. The app cannot directly access your ChatGPT account.</p>
+    <textarea id="promptOutput" rows="9" readonly></textarea>
+    <button class="primary" id="copyPrompt">Copy prompt</button>
+    <a class="secondary" href="https://chatgpt.com/" target="_blank" rel="noopener">Open ChatGPT ↗</a>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>

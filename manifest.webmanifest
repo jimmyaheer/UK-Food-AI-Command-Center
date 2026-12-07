@@ -1,0 +1,10 @@
+{
+  "name": "UK Food AI Command Center",
+  "short_name": "UK Food AI",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0d1219",
+  "theme_color": "#10151d",
+  "description": "UK Food creator workflow command center",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
