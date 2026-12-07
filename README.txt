@@ -1,18 +1,21 @@
-UK FOOD AI COMMAND CENTER — STARTER V1
+UK FOOD AI COMMAND CENTER - V1.1
 
-WHAT THIS IS
-A mobile-friendly installable PWA dashboard. It stores task titles on this device and creates a prompt for ChatGPT. It is NOT yet connected to live AI APIs, WhatsApp, email, social accounts, or auto-publishing.
+WHAT IS INCLUDED
+- Mobile-friendly dashboard / installable PWA
+- Six workflow role cards
+- Local task board
+- Researcher interface for on-demand UK food news signals
+- worker.js: optional Cloudflare Worker starter that fetches public Google News RSS results
 
-FILES
-- index.html: dashboard
-- styles.css: mobile design
-- app.js: local task storage and prompt generation
-- manifest.webmanifest and sw.js: install/offline support
-- icon.svg: app icon
+IMPORTANT LIMITS
+The GitHub Pages site is static. It cannot run a secure backend by itself. The Researcher button will not return live results until worker.js is deployed to a compatible HTTPS Worker and its URL is saved in the Research connection URL field.
+The included Worker searches Google News RSS. It does NOT access TikTok/Instagram private data, prove virality, or provide platform view counts. Results are public news/search signals only. Review sources yourself.
+No AI model is connected yet. This version does not auto-publish, message people, access accounts, or run background agents.
 
-IMPORTANT
-Do not enter passwords, private messages, API keys, or sensitive information.
-No task is automatically published or sent.
+DEPLOYMENT NOTES
+1. Keep the existing GitHub Pages repository public.
+2. Upload the contents of this folder to the repository root and commit changes.
+3. To enable the live Researcher, deploy worker.js as a Cloudflare Worker (check current account age/terms and ask a parent/guardian for help if required). Copy its HTTPS workers.dev URL into the Research connection URL field in the app and tap Save URL.
+4. Test Research now. The app stores the endpoint only in this phone's local browser storage.
 
-NEXT
-Host these files on a static HTTPS host such as GitHub Pages. Then open the hosted URL in Android Chrome and choose menu > Add to Home screen / Install app.
+Files: index.html, styles.css, app.js, manifest.webmanifest, sw.js, icon.svg, README.txt, worker.js

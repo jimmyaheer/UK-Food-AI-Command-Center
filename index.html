@@ -44,6 +44,20 @@
       <p class="hint">This starter app saves your task and prepares a prompt for ChatGPT. It does not run AI or publish automatically yet.</p>
     </section>
 
+    <section class="panel researcher-panel" id="researcher">
+      <div class="section-head"><div><p class="eyebrow">AGENT 01 · RESEARCHER</p><h2>Find UK food trends</h2></div><span class="chip">ON DEMAND</span></div>
+      <p class="sub">Open the app, run a search and review up to four recent food-trend signals. Choose one to send to the next workflow.</p>
+      <label for="researchQuery">Research command</label>
+      <input id="researchQuery" class="research-input" value="Find current UK food trends and recipe ideas" />
+      <div class="field-row research-config">
+        <div class="field"><label for="researchEndpoint">Research connection URL</label><input id="researchEndpoint" placeholder="Add your free research service URL later" inputmode="url"></div>
+        <button class="outline" id="saveEndpoint">Save URL</button>
+      </div>
+      <button class="primary" id="runResearch">Research now <span>→</span></button>
+      <p class="hint" id="researchStatus">Research connection is not set up yet. The included free worker must be deployed and connected before live results can appear.</p>
+      <div id="researchResults" class="research-results"><div class="tasks-empty">Your research report will appear here after the connection is set up.</div></div>
+    </section>
+
     <section class="panel">
       <div class="section-head"><div><p class="eyebrow">YOUR WORKFLOW</p><h2>Six AI agents</h2></div><span class="muted">V1.0</span></div>
       <div class="agents">
